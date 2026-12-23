@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ตะลุยด่านระบอบโลก | เกมสังคมศึกษา ม.3</title>
+<meta name="description" content="เกมทบทวนเรื่องระบอบการเมืองการปกครองในโลกปัจจุบัน วิชาสังคมศึกษา ชั้นมัธยมศึกษาปีที่ 3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans+Thai+Looped:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky:#c9e4f2; --ink:#12284b; --ink2:#1d3b69; --sign:#ffcb05; --paper:#fff;
+  --ok:#08704f; --okbg:#d9f3e6; --bad:#b91f3c; --badbg:#fde3e7; --soft:#e9f4fa; --line:#9fc3d8; --mute:#40587a;
+  --head:"Chakra Petch","Loma","Leelawadee UI","Thonburi",sans-serif;
+  --body:"IBM Plex Sans Thai Looped","Loma","Leelawadee UI","Thonburi",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--sky);color:var(--ink);font:400 1.0625rem/1.75 var(--body)}
+h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.4;margin:0;text-wrap:balance}
+p{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid #d0246b;outline-offset:3px}
+h1:focus,h2:focus{outline:none}
+.hide{display:none!important}
+
+/* แถบบน */
+.top{background:var(--sign);display:flex;align-items:center;gap:12px;padding:8px 20px;flex-wrap:wrap}
+.top .brand{font:700 1.15rem/1.5 var(--head);background:none;border:0;padding:4px 0;margin-right:auto}
+.chip{background:transparent;border:2px solid var(--ink);border-radius:6px;padding:4px 12px;font-size:.95rem;font-weight:600;min-height:40px}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+main{max-width:1040px;margin:0 auto;padding:28px 20px 60px}
+
+.btn{background:var(--sign);border:0;border-bottom:4px solid #c99a00;border-radius:6px;padding:10px 22px;font:700 1.08rem/1.5 var(--head);min-height:48px}
+.btn:active{transform:translateY(2px);border-bottom-width:2px}
+.btn.alt{background:var(--paper);border-bottom-color:var(--line)}
+.btn:disabled{opacity:.5}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+/* หน้าแรก */
+.home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:28px;align-items:start}
+.hero{grid-column:1/-1}
+.hero h1{font-size:clamp(2.1rem,6vw,3.6rem);line-height:1.3}
+.hero p{max-width:62ch;margin-top:6px}
+.pass{background:#6d1730;color:#fff;border-radius:6px 18px 18px 6px;padding:22px;box-shadow:inset 10px 0 0 #54101f}
+.pass h2{color:#ffdf7a;font-size:1.35rem}
+.pass label{display:block;font-size:.95rem;margin-top:10px}
+.pass input{width:100%;background:#fff;color:var(--ink);border:0;border-radius:4px;padding:8px 12px;min-height:44px}
+.stamps{background:#f7fbfd;color:var(--ink);border-radius:4px;margin-top:16px;padding:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stamp{aspect-ratio:1;border:2px dashed var(--line);border-radius:50%;display:grid;place-content:center;text-align:center;font:600 .82rem/1.35 var(--head);color:var(--mute);padding:4px}
+.stamp.got{border:3px double currentColor;color:var(--bad);transform:rotate(-9deg)}
+.stamp.got:nth-child(even){color:#2b5fa8;transform:rotate(7deg)}
+.stamp.got b{font-size:1.25rem;display:block}
+.stamp.new{animation:thump .35s ease-out}
+@keyframes thump{from{transform:scale(2.2) rotate(12deg);opacity:0}}
+.total{display:grid;place-content:center;text-align:center;font:600 .82rem/1.35 var(--head)}
+.total b{font-size:1.6rem;display:block}
+
+.board{background:var(--ink);color:#fff;border-radius:8px;overflow:hidden}
+.board h2{padding:14px 18px;font-size:1.35rem;color:var(--sign)}
+.flight{display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:center;width:100%;background:var(--ink2);color:#fff;border:0;border-top:3px solid var(--ink);padding:12px 18px;text-align:left;min-height:76px}
+.flight:not(:disabled):hover{background:#28508c}
+.flight:disabled{color:#b9c9df}
+.gate{background:var(--sign);color:var(--ink);font:700 1.4rem/44px var(--head);text-align:center;border-radius:4px}
+.flight:disabled .gate{background:#8093ae}
+.flight strong{font:700 1.15rem/1.45 var(--head);display:block}
+.flight small{font-size:.92rem;line-height:1.5;display:block}
+.stat{font:600 .98rem/1.4 var(--head);color:var(--sign);text-align:right}
+.teamcta{grid-column:1/-1;background:var(--paper);border-left:14px solid var(--sign);padding:18px 22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.teamcta div{flex:1 1 300px}
+
+/* ส่วนหัวของด่าน */
+.shead{display:flex;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.shead h1{font-size:clamp(1.5rem,4vw,2.1rem);margin-right:auto}
+.prog{font:600 1.05rem/1.5 var(--head)}
+.brief{background:var(--paper);border-radius:8px;padding:26px;max-width:720px}
+.brief h1{font-size:clamp(1.6rem,5vw,2.3rem)}
+.brief ul{padding-left:1.3em;margin:12px 0 20px}
+.brief li{margin:4px 0}
+
+/* ด่าน 1 */
+.belt{position:relative;height:250px;overflow:hidden;background:var(--paper);border-radius:8px 8px 0 0}
+.belt::after{content:"";position:absolute;inset:auto 0 0;height:34px;background:repeating-linear-gradient(90deg,#33415c 0 38px,#1f2a40 38px 42px)}
+.case{position:absolute;bottom:34px;left:0;width:min(330px,78vw);min-height:138px;border-radius:14px;background:#2b5fa8;color:#fff;padding:16px 20px;display:grid;place-items:center;text-align:center;font:600 1.15rem/1.55 var(--head);border-inline:12px solid rgba(0,0,0,.2);will-change:transform}
+.case::before{content:"";position:absolute;top:-22px;left:50%;width:84px;height:24px;margin-left:-42px;border:7px solid #33415c;border-bottom:0;border-radius:10px 10px 0 0}
+.case.c1{background:#8a3b78}.case.c2{background:#0b6e6b}.case.c3{background:#a33f1f}
+.case.right{outline:6px solid #18b57f}.case.wrong{outline:6px solid #e5354f}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:#33415c;padding:12px;border-radius:0 0 8px 8px}
+.bin{min-height:84px;border:0;border-radius:6px;background:var(--sign);font:700 1.25rem/1.4 var(--head)}
+.bin small{display:block;font:400 .9rem/1.4 var(--body)}
+.note{min-height:64px;padding:12px 0;font-weight:600}
+.note.ok{color:var(--ok)}.note.bad{color:var(--bad)}
+
+/* ด่าน 2 */
+.bpass{display:grid;grid-template-columns:auto 1fr;background:var(--paper);border-radius:10px;margin-bottom:18px;overflow:hidden}
+.bpass .code{background:var(--ink);color:var(--sign);font:700 clamp(2.4rem,10vw,4.4rem)/1 var(--head);padding:28px 24px;display:grid;place-items:center;border-right:4px dotted var(--sky)}
+.bpass .info{padding:18px 22px;align-self:center}
+.bpass h2{font-size:clamp(1.5rem,5vw,2.2rem)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.opts:has(> :nth-child(4):last-child){grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+.opt{background:var(--paper);border:2px solid var(--line);border-radius:6px;padding:12px 16px;text-align:left;min-height:60px;font-weight:600;line-height:1.6}
+.opt small{display:block;font-weight:400;line-height:1.5;color:var(--mute)}
+.opt:not(:disabled):hover{border-color:var(--ink);background:var(--soft)}
+.opt.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.opt.ok::before{content:"✓ "}.opt.bad::before{content:"✗ "}
+.fb{margin-top:18px;background:var(--paper);border-left:14px solid var(--ok);padding:16px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.fb.bad{border-color:var(--bad)}
+.fb div{flex:1 1 280px}
+.fb b{font-family:var(--head);font-size:1.15rem}
+
+/* ด่าน 3 */
+.links{display:grid;gap:10px;margin:14px 0 18px}
+.link{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.5fr);align-items:center;gap:8px}
+.node{background:var(--ink);color:#fff;border-radius:6px;padding:12px 14px;font:600 1.05rem/1.5 var(--head);text-align:center}
+.arrow{text-align:center;font-size:.98rem;line-height:1.5;border-bottom:4px solid var(--ink);padding-bottom:4px;position:relative}
+.arrow::after{content:"";position:absolute;right:-6px;bottom:-10px;border:8px solid transparent;border-left:12px solid var(--ink);border-right:0}
+.slot{min-height:58px;background:var(--paper);border:3px dashed var(--ink2);border-radius:6px;padding:8px 12px;font-weight:600;line-height:1.5}
+.slot.sel{background:#fff1b8;border-style:solid}
+.slot.ok{background:var(--okbg);border:3px solid var(--ok);color:var(--ok)}
+.slot.bad{background:var(--badbg);border:3px solid var(--bad);color:var(--bad)}
+.bank{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.tok{background:var(--sign);border:0;border-radius:6px;padding:10px 16px;font-weight:600;min-height:48px;line-height:1.5}
+.tok:disabled{opacity:.3}
+
+/* ด่าน 4 */
+.clues{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:8px}
+.clues li{background:var(--paper);padding:12px 18px;border-radius:6px;min-height:52px}
+.clues li.shut{background:repeating-linear-gradient(135deg,#a9cfe2 0 12px,#b7d9e9 12px 24px);color:var(--ink2)}
+
+/* ด่าน 5 และคำถาม */
+.trust{display:flex;gap:6px;align-items:center;font:600 1rem/1.4 var(--head)}
+.trust i{width:34px;height:16px;background:var(--ok);border-radius:3px}
+.trust i.off{background:transparent;border:2px solid var(--bad)}
+.ques{background:var(--ink);color:#fff;border-radius:8px;padding:24px;margin-bottom:16px}
+.ques h2{font-size:clamp(1.2rem,3.4vw,1.6rem);line-height:1.6;font-weight:600}
+.ques p{color:var(--sign)}
+
+/* สรุปผล */
+.res{background:var(--paper);border-radius:8px;padding:26px}
+.big{font:700 clamp(3rem,12vw,5rem)/1.2 var(--head)}
+.miss{list-style:none;padding:0;margin:12px 0 22px}
+.miss li{padding:10px 0;border-top:1px solid var(--line)}
+.miss b{display:block}
+table{border-collapse:collapse;width:100%;margin:14px 0 20px}
+td,th{border-top:1px solid var(--line);padding:8px 6px;text-align:left}
+td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+
+/* โหมดทีม */
+.tset{display:grid;gap:10px;margin:14px 0 20px;max-width:460px}
+.tset input{border:2px solid var(--line);border-radius:6px;padding:8px 12px;min-height:46px;width:100%}
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px}
+.team{background:var(--paper);border-radius:6px;padding:8px 14px;border-bottom:6px solid transparent;overflow-wrap:anywhere;line-height:1.5}
+.team b{display:block;font:700 1.7rem/1.3 var(--head)}
+.team.on{background:var(--sign);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.cat{background:var(--ink);color:#fff;border-radius:4px;padding:10px 6px;display:grid;place-items:center;text-align:center;font:600 clamp(.72rem,2vw,1.1rem)/1.45 var(--head)}
+.tile{background:var(--sign);border:0;border-radius:4px;font:700 clamp(1.2rem,4vw,2.2rem)/1.3 var(--head);min-height:clamp(58px,11vh,92px)}
+.tile:hover:not(:disabled){background:#ffdc55}
+.tile:disabled{background:#a9cfe2;color:transparent}
+.bar{height:14px;background:var(--paper);border-radius:7px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;width:100%;background:var(--ok);transform-origin:left}
+.bar.low i{background:var(--bad)}
+.steal{background:var(--paper);padding:16px 20px;border-left:14px solid var(--sign);margin-top:16px}
+
+@media(max-width:760px){
+  .home{grid-template-columns:minmax(0,1fr)}
+  .home .board{order:-1}.home .hero{order:-2}
+  .link{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+  .link .slot{grid-column:1/-1}
+  main{padding:18px 14px 50px}
+  .top{padding:6px 12px;gap:6px}.top .brand{font-size:1rem}.chip{padding:4px 7px;font-size:.8rem}
+  .cat{font-size:.66rem;padding:8px 1px}
+  .flight{grid-template-columns:44px 1fr;padding:12px}
+  .stat{grid-column:2;text-align:left}
+  .fb{position:sticky;bottom:0;box-shadow:0 -4px 0 var(--sky)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{.top,.noprint{display:none!important}body{background:#fff}main{padding:0}}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="brand" id="goHome">ตะลุยด่านระบอบโลก</button>
+  <button class="chip" id="tgTime" aria-pressed="true">จับเวลา</button>
+  <button class="chip" id="tgSound" aria-pressed="true">เสียง</button>
+</header>
+<main id="app"></main>
+
+<script>
+/* =====================================================================
+   ส่วนที่ 1: ข้อมูลเนื้อหา  ครูแก้ไขหรือเพิ่มข้อได้ที่ส่วนนี้
+   กติกา: ในรายการ a ของคำถาม ตัวเลือกแรกคือคำตอบที่ถูกเสมอ
+          (เกมจะสลับตำแหน่งตัวเลือกให้เอง)
+   ===================================================================== */
+
+// ด่าน 1: ลักษณะของระบอบ  d = ประชาธิปไตย, x = เผด็จการ
+const BAGS = [
+  {t:"อำนาจสูงสุดเป็นของปวงชน", k:"d", w:"อำนาจอธิปไตยเป็นของปวงชนคือหัวใจของประชาธิปไตย"},
+  {t:"เลือกตั้งอย่างเสรีและเป็นธรรมตามวาระ", k:"d", w:"ประชาชนเปลี่ยนผู้แทนได้โดยสันติผ่านการเลือกตั้ง"},
+  {t:"ถือเสียงข้างมาก แต่คุ้มครองสิทธิเสียงข้างน้อย", k:"d", w:"เสียงข้างมากต้องไม่ละเมิดสิทธิของเสียงข้างน้อย"},
+  {t:"สื่อวิจารณ์และตรวจสอบรัฐบาลได้", k:"d", w:"เสรีภาพในการแสดงความคิดเห็นช่วยตรวจสอบอำนาจรัฐ"},
+  {t:"ทุกคนรวมถึงผู้นำอยู่ใต้กฎหมายเดียวกัน", k:"d", w:"นี่คือหลักนิติธรรม"},
+  {t:"ตั้งพรรคการเมืองแข่งขันกันได้หลายพรรค", k:"d", w:"ประชาชนต้องมีทางเลือกทางการเมืองจริง"},
+  {t:"ศาลตัดสินคดีได้อย่างอิสระ", k:"d", w:"การแบ่งแยกอำนาจป้องกันไม่ให้ฝ่ายใดมีอำนาจมากเกินไป"},
+  {t:"ฝ่ายค้านซักถามรัฐบาลในสภาได้", k:"d", w:"ฝ่ายค้านทำหน้าที่ตรวจสอบฝ่ายบริหาร"},
+  {t:"ข้อจำกัด: ตัดสินใจช้า เพราะต้องฟังหลายฝ่าย", k:"d", w:"เป็นข้อจำกัดที่มักกล่าวถึงของประชาธิปไตย"},
+  {t:"ประชาชนชุมนุมโดยสงบและปราศจากอาวุธได้", k:"d", w:"เป็นเสรีภาพพื้นฐานในการมีส่วนร่วมทางการเมือง"},
+  {t:"อำนาจรวมอยู่ที่ผู้นำหรือคณะบุคคลเดียว", k:"x", w:"การรวมศูนย์อำนาจเป็นลักษณะสำคัญของเผด็จการ"},
+  {t:"รัฐเซ็นเซอร์ข่าวที่วิจารณ์ผู้นำ", k:"x", w:"เผด็จการจำกัดเสรีภาพของสื่อเพื่อรักษาอำนาจ"},
+  {t:"ห้ามตั้งพรรคมาแข่งกับพรรครัฐบาล", k:"x", w:"เมื่อห้ามแข่งขัน ประชาชนก็ไม่มีทางเลือกจริง"},
+  {t:"ผู้นำอยู่ในอำนาจโดยประชาชนถอดถอนไม่ได้", k:"x", w:"ผู้นำไม่ต้องรับผิดชอบต่อประชาชน"},
+  {t:"ประโยชน์ของรัฐมาก่อนสิทธิของบุคคลเสมอ", k:"x", w:"เผด็จการถือว่ารัฐสำคัญกว่าปัจเจกบุคคล"},
+  {t:"จับกุมคนที่เห็นต่างทางการเมือง", k:"x", w:"การใช้กำลังควบคุมผู้เห็นต่างเป็นลักษณะของเผด็จการ"},
+  {t:"รัฐควบคุมทั้งการเมือง เศรษฐกิจ และชีวิตส่วนตัว", k:"x", w:"นี่คือเผด็จการแบบเบ็ดเสร็จนิยม"},
+  {t:"ข้ออ้างจุดเด่น: สั่งการเร็ว ไม่ต้องผ่านสภา", k:"x", w:"ตัดสินใจเร็ว แต่ขาดการตรวจสอบ จึงเสี่ยงผิดพลาดร้ายแรง"},
+  {t:"มีเลือกตั้ง แต่รู้ผลล่วงหน้าเพราะไม่มีคู่แข่ง", k:"x", w:"มีการเลือกตั้งอย่างเดียวไม่พอ ต้องเสรีและเป็นธรรมด้วย"},
+  {t:"คณะทหารยึดอำนาจและออกคำสั่งแทนกฎหมาย", k:"x", w:"นี่คือลักษณะของเผด็จการทหาร"}
+];
+
+// ด่าน 2: รูปแบบการปกครอง และประเทศตัวอย่าง
+const GATES = {
+  par:{n:"ระบบรัฐสภา", s:"รัฐบาลมาจากความไว้วางใจของสภา"},
+  pre:{n:"ระบบประธานาธิบดี", s:"ประธานาธิบดีเป็นทั้งประมุขและหัวหน้ารัฐบาล"},
+  semi:{n:"ระบบกึ่งประธานาธิบดี", s:"มีประธานาธิบดีและนายกรัฐมนตรีร่วมกันบริหาร"},
+  abs:{n:"สมบูรณาญาสิทธิราชย์", s:"พระมหากษัตริย์ทรงมีอำนาจปกครองสูงสุด"},
+  one:{n:"สังคมนิยมพรรคเดียว", s:"พรรคเดียวถืออำนาจนำประเทศ"}
+};
+const LANDS = [
+  {c:"BKK",n:"ไทย",g:"par",w:"ประชาธิปไตยอันมีพระมหากษัตริย์ทรงเป็นประมุข นายกรัฐมนตรีได้รับความเห็นชอบจากสภาผู้แทนราษฎร"},
+  {c:"LHR",n:"สหราชอาณาจักร",g:"par",w:"เป็นต้นแบบของระบบรัฐสภา มีพระมหากษัตริย์เป็นประมุข"},
+  {c:"HND",n:"ญี่ปุ่น",g:"par",w:"จักรพรรดิเป็นสัญลักษณ์ของรัฐ นายกรัฐมนตรีมาจากการเลือกของรัฐสภา"},
+  {c:"BER",n:"เยอรมนี",g:"par",w:"นายกรัฐมนตรีบริหารประเทศ ส่วนประธานาธิบดีทำหน้าที่ประมุขเชิงพิธีการ"},
+  {c:"DEL",n:"อินเดีย",g:"par",w:"เป็นสาธารณรัฐที่ใช้ระบบรัฐสภา นายกรัฐมนตรีเป็นหัวหน้ารัฐบาล"},
+  {c:"KUL",n:"มาเลเซีย",g:"par",w:"เป็นสหพันธรัฐ มีกษัตริย์ที่หมุนเวียนจากเจ้าผู้ครองรัฐ และมีนายกรัฐมนตรีบริหาร"},
+  {c:"IAD",n:"สหรัฐอเมริกา",g:"pre",w:"เป็นต้นแบบของระบบประธานาธิบดี แยกฝ่ายบริหารกับนิติบัญญัติชัดเจน"},
+  {c:"CGK",n:"อินโดนีเซีย",g:"pre",w:"ประชาชนเลือกประธานาธิบดีโดยตรง และประธานาธิบดีเป็นหัวหน้ารัฐบาลด้วย"},
+  {c:"MNL",n:"ฟิลิปปินส์",g:"pre",w:"ประธานาธิบดีเป็นทั้งประมุขและหัวหน้าฝ่ายบริหาร"},
+  {c:"BSB",n:"บราซิล",g:"pre",w:"เป็นสหพันธ์สาธารณรัฐที่ใช้ระบบประธานาธิบดี"},
+  {c:"CDG",n:"ฝรั่งเศส",g:"semi",w:"ประชาชนเลือกประธานาธิบดี และมีนายกรัฐมนตรีที่ต้องรับผิดชอบต่อสภา"},
+  {c:"LIS",n:"โปรตุเกส",g:"semi",w:"มีประธานาธิบดีจากการเลือกตั้งโดยตรง ควบคู่กับนายกรัฐมนตรีที่รับผิดชอบต่อสภา"},
+  {c:"OTP",n:"โรมาเนีย",g:"semi",w:"ประธานาธิบดีและนายกรัฐมนตรีแบ่งหน้าที่ฝ่ายบริหารกัน"},
+  {c:"RUH",n:"ซาอุดีอาระเบีย",g:"abs",w:"พระมหากษัตริย์ทรงมีอำนาจสูงสุด และไม่มีสภานิติบัญญัติระดับชาติที่มาจากการเลือกตั้ง"},
+  {c:"BWN",n:"บรูไนดารุสซาลาม",g:"abs",w:"สุลต่านทรงเป็นทั้งประมุขและนายกรัฐมนตรี"},
+  {c:"MCT",n:"โอมาน",g:"abs",w:"สุลต่านทรงเป็นประมุขและทรงมีอำนาจปกครองสูงสุด"},
+  {c:"PEK",n:"จีน",g:"one",w:"พรรคคอมมิวนิสต์จีนเป็นผู้นำประเทศตามรัฐธรรมนูญ"},
+  {c:"HAN",n:"เวียดนาม",g:"one",w:"พรรคคอมมิวนิสต์เวียดนามเป็นพรรคเดียวที่ปกครองประเทศ"},
+  {c:"VTE",n:"ลาว",g:"one",w:"พรรคประชาชนปฏิวัติลาวเป็นพรรคเดียวที่ปกครองประเทศ"},
+  {c:"FNJ",n:"เกาหลีเหนือ",g:"one",w:"พรรคแรงงานเกาหลีถืออำนาจนำ และรวมอำนาจไว้ที่ผู้นำสูงสุด"}
+];
+
+// ด่าน 3: วงจรอำนาจ  [ต้นทาง, ความสัมพันธ์, คำตอบ]  extra = ตัวหลอก
+const CIRCUITS = [
+  {n:"ระบบรัฐสภา", s:"ฝ่ายบริหารกับฝ่ายนิติบัญญัติเชื่อมโยงกัน",
+   l:[["ประชาชน","เลือกตั้ง","สมาชิกสภาผู้แทนราษฎร"],["สภา","ให้ความเห็นชอบ","นายกรัฐมนตรี"],["สภา","ล้มรัฐบาลได้ด้วย","มติไม่ไว้วางใจ"],["ประมุขของรัฐ","คือผู้ที่เป็น","สัญลักษณ์ของชาติ ไม่ได้บริหารเอง"]],
+   extra:["กระบวนการถอดถอนประธานาธิบดี","หัวหน้ารัฐบาลที่ประชาชนเลือกแยกจากสภา"],
+   w:"รัฐบาลอยู่ได้เพราะสภาไว้วางใจ ส่วนประมุขอาจเป็นกษัตริย์ (ไทย ญี่ปุ่น) หรือประธานาธิบดี (เยอรมนี อินเดีย)"},
+  {n:"ระบบประธานาธิบดี แบบสหรัฐอเมริกา", s:"แยกอำนาจกันชัดเจน แล้วถ่วงดุลกัน",
+   l:[["ประชาชน","เลือกฝ่ายบริหาร","ประธานาธิบดี"],["ประชาชน","เลือกฝ่ายนิติบัญญัติ","สภาคองเกรส"],["ประธานาธิบดี","เสนอชื่อให้วุฒิสภารับรอง","รัฐมนตรี"],["สภาคองเกรส","เอาผิดประธานาธิบดีด้วย","กระบวนการถอดถอน (Impeachment)"]],
+   extra:["นายกรัฐมนตรี","การลงมติไม่ไว้วางใจ"],
+   w:"ชาวอเมริกันเลือกประธานาธิบดีผ่านคณะผู้เลือกตั้ง (Electoral College) และสภาล้มรัฐบาลด้วยมติไม่ไว้วางใจไม่ได้"},
+  {n:"ระบบกึ่งประธานาธิบดี แบบฝรั่งเศส", s:"ฝ่ายบริหารมีผู้นำสองคน",
+   l:[["ประชาชน","เลือกโดยตรง","ประธานาธิบดี"],["ประธานาธิบดี","แต่งตั้ง","นายกรัฐมนตรี"],["สภาผู้แทน","ลงมติไม่ไว้วางใจ","คณะรัฐบาล"],["ประธานาธิบดี","มีอำนาจสั่ง","ยุบสภาผู้แทน"]],
+   extra:["พระมหากษัตริย์","ยุบศาลรัฐธรรมนูญ"],
+   w:"ประธานาธิบดีมาจากประชาชน แต่นายกรัฐมนตรีและคณะรัฐบาลต้องรับผิดชอบต่อสภาด้วย"}
+];
+
+// ด่าน 4: เบาะแสเรียงจากยากไปง่าย 4 ข้อ
+const CASES = [
+  {n:"สหราชอาณาจักร",c:["รัฐธรรมนูญไม่ได้รวมเป็นลายลักษณ์อักษรฉบับเดียว","รัฐสภามีสภาสามัญและสภาขุนนาง","มักเรียกว่าเป็นต้นแบบของระบบรัฐสภา","เมืองหลวงคือลอนดอน"]},
+  {n:"สหรัฐอเมริกา",c:["เป็นสหพันธรัฐที่ใช้การถ่วงดุลอำนาจสามฝ่าย","ประมุขกับหัวหน้ารัฐบาลเป็นคนเดียวกัน","ใช้คณะผู้เลือกตั้ง 538 คนเลือกประธานาธิบดี","ประกอบด้วย 50 มลรัฐ"]},
+  {n:"ฝรั่งเศส",c:["เป็นสาธารณรัฐที่มีทั้งประธานาธิบดีและนายกรัฐมนตรี","ปัจจุบันอยู่ในยุค \"สาธารณรัฐที่ 5\"","คำขวัญคือ เสรีภาพ เสมอภาค ภราดรภาพ","ทำเนียบประธานาธิบดีชื่อพระราชวังเอลิเซ"]},
+  {n:"จีน",c:["เป็นสาธารณรัฐ แต่ไม่มีการแข่งขันระหว่างพรรคเพื่อเป็นรัฐบาล","สภาสูงสุดชื่อสภาประชาชนแห่งชาติ","สถาปนาสาธารณรัฐประชาชนใน ค.ศ. 1949","ผู้นำการปฏิวัติคือเหมา เจ๋อตง"]},
+  {n:"ญี่ปุ่น",c:["ประมุขสืบราชสมบัติและไม่มีอำนาจบริหาร","รัฐธรรมนูญที่ใช้อยู่เริ่มใช้หลังสงครามโลกครั้งที่ 2","รัฐสภาชื่อ \"ไดเอต\"","ประมุขคือสมเด็จพระจักรพรรดิ"]},
+  {n:"มาเลเซีย",c:["เป็นสหพันธรัฐที่ใช้ระบบรัฐสภา","ประมุขเป็นกษัตริย์ที่อยู่ในตำแหน่งคราวละ 5 ปี","เจ้าผู้ครองรัฐ 9 รัฐเลือกประมุขกันเอง","มีพรมแดนติดภาคใต้ของไทย"]},
+  {n:"บรูไนดารุสซาลาม",c:["ประมุขกับหัวหน้ารัฐบาลเป็นพระองค์เดียวกัน","ใช้ระบอบสมบูรณาญาสิทธิราชย์","เป็นสมาชิกอาเซียนที่มีรายได้หลักจากน้ำมันและก๊าซ","ตั้งอยู่บนเกาะบอร์เนียว ประมุขคือสุลต่าน"]},
+  {n:"ซาอุดีอาระเบีย",c:["ไม่มีสภานิติบัญญัติระดับชาติที่มาจากการเลือกตั้ง","ใช้กฎหมายอิสลามเป็นหลักในการปกครอง","ปกครองโดยราชวงศ์ซาอูด","เป็นที่ตั้งของนครมักกะฮ์"]},
+  {n:"เยอรมนี",c:["เป็นสหพันธ์สาธารณรัฐที่ใช้ระบบรัฐสภา","ประธานาธิบดีมีบทบาทเชิงพิธีการเป็นหลัก","หัวหน้ารัฐบาลใช้ชื่อตำแหน่งว่า Chancellor","เคยแบ่งเป็นตะวันออกและตะวันตกจนถึง ค.ศ. 1990"]},
+  {n:"อินเดีย",c:["เป็นสาธารณรัฐที่ใช้ระบบรัฐสภา และเคยเป็นอาณานิคม","มีจำนวนผู้มีสิทธิเลือกตั้งมากที่สุดในโลก","สภาผู้แทนชื่อ \"โลกสภา\"","มหาตมา คานธี เป็นผู้นำการเรียกร้องเอกราช"]}
+];
+
+// ด่าน 5 และโหมดทีม: คลังคำถาม  lv = ระดับความยาก 1-4
+const CATS = ["ประชาธิปไตย","เผด็จการ","รูปแบบรัฐบาล","ส่องประเทศ","การเมืองไทย"];
+const QUIZ = [
+  // --- หมวด 0 หลักประชาธิปไตย ---
+  {k:0,lv:1,q:"หลักการใดเป็นหัวใจของระบอบประชาธิปไตย",a:["อำนาจอธิปไตยเป็นของปวงชน","อำนาจอธิปไตยเป็นของกองทัพ","อำนาจอธิปไตยเป็นของพรรคเดียว","อำนาจอธิปไตยเป็นของข้าราชการ"],w:"ประชาธิปไตยถือว่าประชาชนเป็นเจ้าของอำนาจสูงสุดในการปกครอง"},
+  {k:0,lv:1,q:"การใช้สิทธิเลือก สส. ไปทำหน้าที่แทนเรา เป็นประชาธิปไตยแบบใด",a:["ทางอ้อม หรือแบบมีผู้แทน","ทางตรง หรือแบบนครรัฐกรีก","แบบรวมศูนย์อำนาจ","แบบอำนาจนิยม"],w:"ประเทศมีประชากรมาก จึงเลือกผู้แทนไปใช้อำนาจแทน"},
+  {k:0,lv:2,q:"รัฐมนตรีขับรถฝ่าไฟแดงและถูกปรับเท่ากับประชาชนทั่วไป สอดคล้องกับหลักใดมากที่สุด",a:["หลักนิติธรรม","หลักเสียงข้างมาก","หลักการมีผู้แทน","หลักการกระจายอำนาจ"],w:"หลักนิติธรรมถือว่าทุกคนอยู่ใต้กฎหมายอย่างเท่าเทียม"},
+  {k:0,lv:2,q:"ห้องเรียนโหวตเลือกที่ทัศนศึกษา แล้วจัดอาหารให้เพื่อนส่วนน้อยที่กินมังสวิรัติด้วย ตรงกับหลักใด",a:["เสียงข้างมากที่เคารพเสียงข้างน้อย","เสียงข้างน้อยอยู่เหนือเสียงข้างมาก","การแบ่งแยกอำนาจเป็นสามฝ่าย","การให้ผู้นำตัดสินใจแทนทุกคน"],w:"ใช้มติเสียงข้างมาก แต่ไม่ละเลยสิทธิของคนส่วนน้อย"},
+  {k:0,lv:3,q:"เหตุใดจึงต้องแบ่งอำนาจเป็นฝ่ายนิติบัญญัติ บริหาร และตุลาการ",a:["เพื่อให้แต่ละฝ่ายตรวจสอบและถ่วงดุลกัน","เพื่อให้ฝ่ายบริหารสั่งการศาลได้เร็วขึ้น","เพื่อให้มีตำแหน่งราชการมากขึ้น","เพื่อลดบทบาทของประชาชนลง"],w:"เมื่ออำนาจไม่รวมอยู่ที่เดียว โอกาสใช้อำนาจในทางมิชอบก็ลดลง"},
+  {k:0,lv:4,q:"ประเทศ ก มีการเลือกตั้งทุก 4 ปี แต่ห้ามพรรคฝ่ายค้านหาเสียงและปิดสื่อที่วิจารณ์รัฐบาล ข้อสรุปใดเหมาะสมที่สุด",a:["ยังขาดการแข่งขันที่เสรีและเป็นธรรม","เป็นประชาธิปไตยสมบูรณ์เพราะมีเลือกตั้ง","เป็นประชาธิปไตยทางตรง","เป็นการแบ่งแยกอำนาจที่ชัดเจน"],w:"การเลือกตั้งเป็นเงื่อนไขจำเป็นแต่ไม่เพียงพอ ต้องมีเสรีภาพและการแข่งขันที่เป็นธรรมด้วย"},
+  // --- หมวด 1 ระบอบเผด็จการ ---
+  {k:1,lv:1,q:"ข้อใดเป็นลักษณะของระบอบเผด็จการ",a:["รวมอำนาจไว้ที่ผู้นำหรือกลุ่มเดียว","ให้ประชาชนตรวจสอบรัฐได้เต็มที่","ให้พรรคการเมืองแข่งขันอย่างเสรี","ให้ศาลเป็นอิสระจากรัฐบาล"],w:"เผด็จการรวมศูนย์อำนาจและจำกัดการตรวจสอบ"},
+  {k:1,lv:1,q:"คณะทหารยึดอำนาจแล้วปกครองประเทศเอง เรียกว่าอะไร",a:["เผด็จการทหาร","ประชาธิปไตยทางตรง","ระบบรัฐสภา","สหพันธรัฐ"],w:"ผู้นำกองทัพใช้กำลังเข้ายึดและควบคุมอำนาจรัฐ"},
+  {k:1,lv:2,q:"เผด็จการแบบเบ็ดเสร็จนิยมต่างจากแบบอำนาจนิยมอย่างไร",a:["ควบคุมทั้งการเมือง เศรษฐกิจ และสังคม","ควบคุมเฉพาะการเมือง แต่ปล่อยด้านอื่น","ให้ประชาชนมีสิทธิทางการเมืองมากกว่า","มีฝ่ายค้านคอยถ่วงดุลในสภา"],w:"อำนาจนิยมเน้นคุมการเมือง ส่วนเบ็ดเสร็จนิยมคุมเกือบทุกด้านของชีวิต"},
+  {k:1,lv:2,q:"ผู้นำคนใดเกี่ยวข้องกับลัทธิฟาสซิสต์ในอิตาลี",a:["เบนิโต มุสโสลินี","โจเซฟ สตาลิน","วินสตัน เชอร์ชิลล์","มหาตมา คานธี"],w:"มุสโสลินีปกครองอิตาลีแบบฟาสซิสต์ก่อนและระหว่างสงครามโลกครั้งที่ 2"},
+  {k:1,lv:3,q:"แนวคิดคอมมิวนิสต์ดั้งเดิมให้ความสำคัญกับสิ่งใดด้านเศรษฐกิจ",a:["ให้ปัจจัยการผลิตเป็นของส่วนรวม","ให้เอกชนแข่งขันอย่างเสรีที่สุด","ให้กษัตริย์เป็นเจ้าของที่ดินทั้งหมด","ให้บริษัทต่างชาติควบคุมการผลิต"],w:"มุ่งยกเลิกการถือครองปัจจัยการผลิตโดยเอกชน แม้ปัจจุบันจีนและเวียดนามเปิดใช้กลไกตลาดแล้ว"},
+  {k:1,lv:4,q:"ผู้นำบอกว่า \"ไม่ต้องมีสภา จะได้พัฒนาเร็ว\" ข้อโต้แย้งใดใช้หลักการได้ดีที่สุด",a:["ความเร็วที่ไม่มีการตรวจสอบเสี่ยงต่อการใช้อำนาจผิด","สภาทำให้ทุกนโยบายสำเร็จเสมอ","ผู้นำคนเดียวไม่มีทางตัดสินใจได้เร็ว","ประเทศที่ไม่มีสภาจะไม่มีกฎหมาย"],w:"จุดสำคัญคือการตรวจสอบและความรับผิดชอบต่อประชาชน"},
+  // --- หมวด 2 รูปแบบรัฐบาล ---
+  {k:2,lv:1,q:"ในระบบรัฐสภา ใครเป็นหัวหน้ารัฐบาล",a:["นายกรัฐมนตรี","ประธานศาลฎีกา","ประธานวุฒิสภา","ผู้บัญชาการทหาร"],w:"นายกรัฐมนตรีเป็นหัวหน้ารัฐบาล ส่วนประมุขเป็นอีกบุคคลหนึ่ง"},
+  {k:2,lv:1,q:"ระบบใดที่ประมุขของรัฐและหัวหน้ารัฐบาลเป็นคนเดียวกัน และมาจากการเลือกตั้งแยกจากสภา",a:["ระบบประธานาธิบดี","ระบบรัฐสภา","ระบบกึ่งประธานาธิบดี","ระบบพรรคเดียว"],w:"เช่น สหรัฐอเมริกา อินโดนีเซีย และฟิลิปปินส์"},
+  {k:2,lv:2,q:"ในระบบรัฐสภา สภาทำให้รัฐบาลพ้นตำแหน่งได้โดยวิธีใด",a:["ลงมติไม่ไว้วางใจ","ยุบศาล","ประกาศสงคราม","เลือกประธานาธิบดีใหม่"],w:"รัฐบาลในระบบรัฐสภาต้องได้รับความไว้วางใจจากสภา"},
+  {k:2,lv:3,q:"ข้อใดคือจุดต่างสำคัญของระบบกึ่งประธานาธิบดีกับระบบประธานาธิบดี",a:["มีนายกรัฐมนตรีที่ต้องรับผิดชอบต่อสภา","ไม่มีการเลือกตั้งประธานาธิบดี","ไม่มีรัฐธรรมนูญเป็นลายลักษณ์อักษร","มีพระมหากษัตริย์เป็นประมุข"],w:"ระบบกึ่งประธานาธิบดีรวมลักษณะของสองระบบ เช่น ฝรั่งเศส"},
+  {k:2,lv:3,q:"รัฐเดี่ยวต่างจากสหพันธรัฐอย่างไร",a:["รัฐเดี่ยวมีรัฐบาลกลางเป็นศูนย์อำนาจหลัก","รัฐเดี่ยวมีรัฐบาลมลรัฐที่มีรัฐธรรมนูญเอง","รัฐเดี่ยวต้องมีพระมหากษัตริย์เสมอ","รัฐเดี่ยวต้องเป็นเผด็จการเสมอ"],w:"สหพันธรัฐ เช่น สหรัฐฯ แบ่งอำนาจให้มลรัฐตามรัฐธรรมนูญ ส่วนไทยและญี่ปุ่นเป็นรัฐเดี่ยว"},
+  {k:2,lv:4,q:"ประเทศ ข มีประธานาธิบดีเป็นประมุขเชิงพิธีการ และนายกรัฐมนตรีพ้นตำแหน่งได้เมื่อสภาไม่ไว้วางใจ ประเทศ ข ใช้ระบบใด",a:["ระบบรัฐสภา","ระบบประธานาธิบดี","ระบบพรรคเดียว","สมบูรณาญาสิทธิราชย์"],w:"อย่าดูแค่ชื่อตำแหน่ง ต้องดูว่าใครบริหารจริงและรับผิดชอบต่อใคร ตัวอย่างคือเยอรมนีและอินเดีย"},
+  // --- หมวด 3 ส่องประเทศ ---
+  {k:3,lv:1,q:"ประเทศใดมีระบบการปกครองแบบเดียวกับไทย คือระบบรัฐสภาและมีพระมหากษัตริย์เป็นประมุข",a:["สหราชอาณาจักร","สหรัฐอเมริกา","ฝรั่งเศส","จีน"],w:"ทั้งสองประเทศมีนายกรัฐมนตรีเป็นหัวหน้ารัฐบาล"},
+  {k:3,lv:1,q:"ประเทศใดปกครองแบบพรรคคอมมิวนิสต์พรรคเดียว",a:["เวียดนาม","อินโดนีเซีย","มาเลเซีย","ฟิลิปปินส์"],w:"ในอาเซียน เวียดนามและลาวเป็นรัฐสังคมนิยมที่มีพรรคเดียวปกครอง"},
+  {k:3,lv:2,q:"ประเทศสมาชิกอาเซียนใดใช้ระบอบสมบูรณาญาสิทธิราชย์",a:["บรูไนดารุสซาลาม","กัมพูชา","มาเลเซีย","ไทย"],w:"สุลต่านบรูไนทรงเป็นทั้งประมุขและนายกรัฐมนตรี ส่วนอีกสามประเทศมีกษัตริย์ภายใต้รัฐธรรมนูญ"},
+  {k:3,lv:3,q:"ข้อใดเปรียบเทียบไทยกับสหรัฐอเมริกาได้ถูกต้อง",a:["ไทยใช้ระบบรัฐสภา สหรัฐฯ ใช้ระบบประธานาธิบดี","ไทยเป็นสหพันธรัฐ สหรัฐฯ เป็นรัฐเดี่ยว","ไทยมีประธานาธิบดี สหรัฐฯ มีนายกรัฐมนตรี","ไทยไม่มีสภา สหรัฐฯ มีสองสภา"],w:"ไทยเป็นรัฐเดี่ยวและมีสองสภาเช่นกัน"},
+  {k:3,lv:3,q:"ชาวสวิตเซอร์แลนด์ลงประชามติเรื่องนโยบายปีละหลายครั้ง สะท้อนสิ่งใดชัดที่สุด",a:["การใช้ประชาธิปไตยทางตรงร่วมด้วย","การไม่มีรัฐสภา","การรวมอำนาจที่ผู้นำคนเดียว","การปกครองโดยพรรคเดียว"],w:"สวิตเซอร์แลนด์มีรัฐสภา และให้ประชาชนตัดสินบางเรื่องโดยตรงด้วย"},
+  {k:3,lv:4,q:"ข้อใดจับคู่ประเทศกับประมุขและหัวหน้ารัฐบาลได้ถูกต้อง",a:["อินเดีย: ประธานาธิบดี และนายกรัฐมนตรี","ญี่ปุ่น: ประธานาธิบดี และจักรพรรดิ","สหรัฐฯ: กษัตริย์ และประธานาธิบดี","บราซิล: ประธานาธิบดี และนายกรัฐมนตรี"],w:"อินเดียมีประธานาธิบดีเป็นประมุข และนายกรัฐมนตรีเป็นหัวหน้ารัฐบาล ส่วนบราซิลมีประธานาธิบดีทำทั้งสองหน้าที่"},
+  // --- หมวด 4 การเมืองไทย (อ้างอิงรัฐธรรมนูญ พ.ศ. 2560 และที่แก้ไขเพิ่มเติม) ---
+  {k:4,lv:1,q:"ผู้มีสิทธิเลือกตั้ง สส. ต้องมีอายุไม่ต่ำกว่ากี่ปีในวันเลือกตั้ง",a:["18 ปี","15 ปี","20 ปี","25 ปี"],w:"รัฐธรรมนูญ 2560 มาตรา 95 กำหนดไว้ไม่ต่ำกว่า 18 ปีในวันเลือกตั้ง"},
+  {k:4,lv:1,q:"ไทยเปลี่ยนแปลงการปกครองเป็นระบอบประชาธิปไตยในปีใด",a:["พ.ศ. 2475","พ.ศ. 2453","พ.ศ. 2516","พ.ศ. 2540"],w:"เกิดขึ้นเมื่อวันที่ 24 มิถุนายน พ.ศ. 2475"},
+  {k:4,lv:2,q:"พระมหากษัตริย์ไทยทรงใช้อำนาจอธิปไตยผ่านองค์กรใด",a:["รัฐสภา คณะรัฐมนตรี และศาล","พรรคการเมือง กองทัพ และศาล","จังหวัด อำเภอ และตำบล","กกต. ป.ป.ช. และ สตง."],w:"เป็นไปตามรัฐธรรมนูญ มาตรา 3"},
+  {k:4,lv:2,q:"สภาผู้แทนราษฎรไทยมี สส. กี่คน แบ่งอย่างไร",a:["500 คน: แบ่งเขต 400 บัญชีรายชื่อ 100","500 คน: แบ่งเขต 350 บัญชีรายชื่อ 150","400 คน: แบ่งเขต 300 บัญชีรายชื่อ 100","200 คน: มาจากการแบ่งเขตทั้งหมด"],w:"เป็นไปตามรัฐธรรมนูญ 2560 ที่แก้ไขเพิ่มเติม พ.ศ. 2564"},
+  {k:4,lv:3,q:"ประชาชนผู้มีสิทธิเลือกตั้งอย่างน้อยกี่คน จึงเข้าชื่อเสนอร่างพระราชบัญญัติได้",a:["10,000 คน","1,000 คน","50,000 คน","100,000 คน"],w:"มาตรา 133 ใช้ 10,000 คน ส่วนการเสนอแก้ไขรัฐธรรมนูญใช้ 50,000 คน"},
+  {k:4,lv:3,q:"พบหลักฐานว่าเจ้าหน้าที่ของรัฐร่ำรวยผิดปกติ ควรแจ้งองค์กรใด",a:["ป.ป.ช.","กกต.","กสทช.","สภาพัฒน์"],w:"ป.ป.ช. มีหน้าที่ป้องกันและปราบปรามการทุจริต"},
+  {k:4,lv:4,q:"การซื้อสิทธิขายเสียงเป็นอุปสรรคต่อประชาธิปไตยเพราะเหตุใดมากที่สุด",a:["ทำให้ผู้แทนไม่สะท้อนเจตนาที่แท้จริงของประชาชน","ทำให้การนับคะแนนใช้เวลานานขึ้น","ทำให้พรรคการเมืองมีจำนวนมากเกินไป","ทำให้ผู้มีสิทธิเลือกตั้งมีจำนวนลดลง"],w:"เมื่อเสียงถูกซื้อ ผู้แทนอาจมุ่งถอนทุนแทนการทำเพื่อส่วนรวม"}
+];
+
+/* =====================================================================
+   ส่วนที่ 2: ค่าที่ปรับได้
+   ===================================================================== */
+const SET = {
+  bagCount:12, bagSlow:12, bagFast:7,   // จำนวนกระเป๋า และวินาทีต่อใบ (ช่วงแรก, ช่วงท้าย)
+  landCount:10, caseCount:4, finalCount:10,
+  pass:50,                               // คะแนนขั้นต่ำ (ร้อยละ) เพื่อได้ตราประทับ
+  teamSeconds:40                         // เวลาตอบต่อข้อในโหมดทีม
+};
+
+/* =====================================================================
+   ส่วนที่ 3: ระบบเกม
+   ===================================================================== */
+const STAGES = [
+  {n:"สายพานกระเป๋า",d:"แยกลักษณะประชาธิปไตยกับเผด็จการ",f:bags,
+   how:["กระเป๋าแต่ละใบมีลักษณะของระบอบการปกครองติดอยู่","กดช่องประชาธิปไตยหรือเผด็จการ ก่อนกระเป๋าไหลหลุดสายพาน","ใช้ปุ่มลูกศรซ้ายและขวาบนคีย์บอร์ดได้"]},
+  {n:"ประตูขึ้นเครื่อง",d:"จับคู่ประเทศกับรูปแบบการปกครอง",f:lands,
+   how:["อ่านชื่อประเทศบนบัตรโดยสาร","เลือกประตูที่ตรงกับรูปแบบการปกครองของประเทศนั้น"]},
+  {n:"ห้องต่อวงจรอำนาจ",d:"ประกอบผัง 3 ระบบ ว่าใครเลือกใคร ใครคุมใคร",f:circuits,
+   how:["กดเลือกแผ่นป้ายสีเหลือง ป้ายจะไปอยู่ในช่องว่างที่เลือกไว้","กดช่องที่เติมแล้วเพื่อเอาป้ายออก","ระวัง มีป้ายหลอกปนอยู่ 2 ใบ"]},
+  {n:"นักสืบหนังสือเดินทาง",d:"ทายประเทศปริศนาจากเบาะแส",f:cases,
+   how:["เปิดเบาะแสได้ 4 ข้อ จากยากไปง่าย","ยิ่งใช้เบาะแสน้อย ยิ่งได้คะแนนมาก (4, 3, 2, 1)","ทายผิด เบาะแสข้อถัดไปจะเปิดเอง"]},
+  {n:"ประชุมสุดยอดผู้นำโลก",d:"ด่านสุดท้าย รวมทุกเรื่อง",f:final,
+   how:["ตอบคำถาม 10 ข้อจากทุกหมวด","มีคะแนนไว้วางใจ 3 ขีด ตอบผิดเสีย 1 ขีด ถ้าหมด การประชุมจบทันที และคิดคะแนนเท่าที่ตอบถูก","เรียกที่ปรึกษามาตัดตัวเลือกผิด 2 ข้อได้ 1 ครั้ง"]}
+];
+const RANKS=[[450,"เลขาธิการสหประชาชาติฝึกหัด"],[375,"เอกอัครราชทูต"],[275,"นักการทูตชำนาญการ"],[0,"นักการทูตฝึกหัด"]];
+
+const app=document.getElementById("app"), $=(s,r=app)=>r.querySelector(s), $$=(s,r=app)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let P=load("regime-p",{name:"",room:"",s:[null,null,null,null,null]});
+let opt=load("regime-o",{time:!matchMedia("(prefers-reduced-motion:reduce)").matches,sound:true});
+let stop=()=>{};          // ยกเลิกตัวจับเวลาของหน้าปัจจุบัน
+let fresh=-1;             // ตราประทับที่เพิ่งได้
+
+function show(html){stop();stop=()=>{};app.innerHTML=html;scrollTo(0,0);const h=$("h1,h2");if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
+let ac;
+function snd(ok){
+  if(!opt.sound)return;
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    (ok?[660,880]:[220,165]).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.11;
+      o.type=ok?"triangle":"square";o.frequency.value=f;g.gain.setValueAtTime(ok?.16:.05,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);
+      o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.17)})}catch(e){}
+}
+function toggles(){tgTime.setAttribute("aria-pressed",opt.time);tgSound.setAttribute("aria-pressed",opt.sound);
+  tgTime.textContent=opt.time?"จับเวลา: เปิด":"จับเวลา: ปิด";tgSound.textContent=opt.sound?"เสียง: เปิด":"เสียง: ปิด"}
+const tgTime=document.getElementById("tgTime"),tgSound=document.getElementById("tgSound");
+tgTime.onclick=()=>{opt.time=!opt.time;save("regime-o",opt);toggles()};
+tgSound.onclick=()=>{opt.sound=!opt.sound;save("regime-o",opt);toggles()};
+document.getElementById("goHome").onclick=home;
+toggles();
+
+const total=()=>P.s.reduce((a,b)=>a+(b||0),0);
+const passed=i=>P.s[i]!==null&&P.s[i]>=SET.pass;
+
+function home(){
+  const open=[0,1,2,3].every(passed), T=load("regime-t",null);
+  show(`<div class="home">
+  <section class="hero"><h1>ตะลุยด่านระบอบโลก</h1>
+    <p>คุณคือนักการทูตฝึกหัด สะสมตราประทับจาก 4 ด่านให้ครบ แล้วไปขึ้นเวทีประชุมสุดยอดผู้นำโลก</p></section>
+  <section class="pass"><h2>หนังสือเดินทาง</h2>
+    <label>ชื่อผู้เล่น<input id="nm" maxlength="40" autocomplete="off" value="${esc(P.name)}"></label>
+    <label>ห้อง และเลขที่<input id="rm" maxlength="20" autocomplete="off" value="${esc(P.room)}"></label>
+    <div class="stamps">${STAGES.map((s,i)=>passed(i)?`<div class="stamp got ${fresh===i?"new":""}"><b>${P.s[i]}</b>ด่าน ${i+1}<br>ผ่านแล้ว</div>`:`<div class="stamp">ด่าน ${i+1}</div>`).join("")}
+      <div class="total"><b>${total()}</b>เต็ม 500</div></div>
+  </section>
+  <section class="board"><h2>เลือกด่าน</h2>
+    ${STAGES.map((s,i)=>{const lock=i===4&&!open;return `<button class="flight" data-i="${i}" ${lock?"disabled":""}><span class="gate">${i+1}</span><span><strong>${s.n}</strong><small>${s.d}</small></span><span class="stat">${lock?"ต้องมีตรา 4 ด่าน":P.s[i]===null?"พร้อมเล่น":passed(i)?`ดีที่สุด ${P.s[i]}`:`ได้ ${P.s[i]} ลองอีกครั้ง`}</span></button>`}).join("")}
+  </section>
+  <section class="teamcta"><div><h2>แข่งเป็นทีมในห้องเรียน</h2><p>เปิดบนจอหน้าห้อง 2 ถึง 6 ทีมผลัดกันเลือกคำถาม ตอบผิดทีมอื่นชิงคะแนนได้</p></div>
+    ${T?`<button class="btn" id="tc">เล่นเกมทีมต่อ</button>`:""}<button class="btn ${T?"alt":""}" id="tm">ตั้งทีมใหม่</button></section>
+  ${P.s.some(x=>x!==null)?`<div class="row" style="grid-column:1/-1"><button class="btn alt" id="rep">ดูใบสรุปผล</button><button class="btn alt" id="rst">ล้างผล ให้ผู้เล่นใหม่</button></div>`:""}
+  </div>`);
+  fresh=-1;
+  $("#nm").oninput=e=>{P.name=e.target.value;save("regime-p",P)};
+  $("#rm").oninput=e=>{P.room=e.target.value;save("regime-p",P)};
+  $$(".flight").forEach(b=>b.onclick=()=>brief(+b.dataset.i));
+  $("#tm").onclick=teamSetup; if(T)$("#tc").onclick=()=>{G=T;teamBoard()};
+  if($("#rep"))$("#rep").onclick=report;
+  if($("#rst"))$("#rst").onclick=e=>{const b=e.currentTarget;if(b.dataset.y){P={name:"",room:"",s:[null,null,null,null,null]};save("regime-p",P);home()}else{b.dataset.y=1;b.textContent="กดอีกครั้งเพื่อยืนยันการล้างผล"}};
+}
+function brief(i){const s=STAGES[i];
+  show(`<div class="brief"><h1>ด่าน ${i+1} ${s.n}</h1><ul>${s.how.map(x=>`<li>${x}</li>`).join("")}</ul>
+  <div class="row"><button class="btn" id="go">เริ่มด่าน ${i+1}</button><button class="btn alt" id="bk">กลับหน้าแรก</button></div></div>`);
+  $("#go").onclick=()=>s.f(i);$("#bk").onclick=home}
+
+function done(i,got,max,miss,title){
+  const sc=Math.round(got/max*100),old=P.s[i],was=passed(i);
+  if(old===null||sc>old)P.s[i]=sc; save("regime-p",P);
+  if(!was&&passed(i))fresh=i;
+  const ok=sc>=SET.pass; snd(ok);
+  show(`<div class="res"><h1>${title||(ok?`ผ่านด่าน ${i+1} แล้ว`:`ยังไม่ได้ตราด่าน ${i+1}`)}</h1><div class="big">${sc}</div>
+  <p>${ok?(i===4?"คุณจบภารกิจครบทุกด่านแล้ว":"ได้รับตราประทับลงหนังสือเดินทาง"):`ต้องได้อย่างน้อย ${SET.pass} คะแนน ทบทวนข้อด้านล่างแล้วลองใหม่ได้เลย`}</p>
+  ${miss.length?`<h2 style="margin-top:20px;font-size:1.3rem">ข้อที่ควรทบทวน</h2><ul class="miss">${miss.map(m=>`<li><b>${m[0]}</b>${m[1]}</li>`).join("")}</ul>`:`<p style="margin:14px 0 22px"><b>ตอบถูกทุกข้อ</b></p>`}
+  <div class="row"><button class="btn" id="a">${i===4&&ok?"ดูใบสรุปผล":"ไปหน้าเลือกด่าน"}</button><button class="btn alt" id="b">เล่นด่านนี้อีกครั้ง</button></div></div>`);
+  $("#a").onclick=i===4&&ok?report:home; $("#b").onclick=()=>STAGES[i].f(i);
+}
+const head=(i,n,m,x="")=>`<div class="shead"><h1>${STAGES[i].n}</h1>${x}<span class="prog">ข้อ ${n} จาก ${m}</span></div>`;
+function feedback(ok,text,next,label){
+  const f=document.createElement("div");f.className="fb"+(ok?"":" bad");f.setAttribute("role","status");
+  f.innerHTML=`<div><b>${ok?"ถูกต้อง":"ยังไม่ถูก"}</b><p>${text}</p></div><button class="btn">${label||"ข้อต่อไป"}</button>`;
+  app.append(f);const b=$("button",f);b.onclick=next;b.focus({preventScroll:true});f.scrollIntoView({block:"nearest"})}
+
+/* ---------- ด่าน 1 ---------- */
+function bags(I){
+  const half=Math.floor(SET.bagCount/2);
+  const list=shuf([...shuf(BAGS.filter(b=>b.k==="d")).slice(0,half),...shuf(BAGS.filter(b=>b.k==="x")).slice(0,SET.bagCount-half)]);
+  let n=0,got=0,run=0,raf=0,to=0,live=false;const miss=[];
+  show(head(I,1,list.length)+`<div class="belt"><div class="case"></div></div>
+  <div class="bins"><button class="bin" data-k="d">ประชาธิปไตย<small>ลูกศรซ้าย</small></button><button class="bin" data-k="x">เผด็จการ<small>ลูกศรขวา</small></button></div><p class="note" role="status"></p>`);
+  const c=$(".case"),belt=$(".belt"),note=$(".note");
+  const key=e=>{if(e.repeat)return;if(e.key==="ArrowLeft"){e.preventDefault();pick("d")}if(e.key==="ArrowRight"){e.preventDefault();pick("x")}};
+  addEventListener("keydown",key);
+  stop=()=>{cancelAnimationFrame(raf);clearTimeout(to);removeEventListener("keydown",key)};
+  function next(){
+    if(n>=list.length)return done(I,got,list.length,miss);
+    const b=list[n];live=true;c.className="case c"+n%4;c.textContent=b.t;note.textContent="";note.className="note";
+    $(".prog").textContent=`ข้อ ${n+1} จาก ${list.length}`;
+    const dur=(SET.bagSlow-(SET.bagSlow-SET.bagFast)*n/(list.length-1))*1000;let x=0,last=null;
+    (function step(t){
+      if(!live)return;const w=belt.clientWidth,cw=c.offsetWidth;
+      if(!opt.time){c.style.transform=`translateX(${(w-cw)/2}px)`;last=null}
+      else{if(last!==null&&t)x+=Math.min(t-last,100)/dur;last=t||null;
+        c.style.transform=`translateX(${w-cw-x*w}px)`;if(x>=1)return pick(null)}
+      raf=requestAnimationFrame(step)})();
+  }
+  function pick(k){
+    if(!live)return;live=false;cancelAnimationFrame(raf);const b=list[n],ok=k===b.k,nm=b.k==="d"?"ประชาธิปไตย":"เผด็จการ";
+    if(ok){got++;run++}else{run=0;miss.push([`${b.t}: ${nm}`,b.w])}
+    c.style.transform=`translateX(${(belt.clientWidth-c.offsetWidth)/2}px)`;
+    c.classList.add(ok?"right":"wrong");note.className="note "+(ok?"ok":"bad");
+    note.textContent=ok?`ถูกต้อง${run>2?` ต่อเนื่อง ${run} ใบ`:""}`:`${k?"ผิดช่อง":"กระเป๋าหลุดสายพาน"} ใบนี้คือ${nm} ${b.w}`;
+    snd(ok);n++;to=setTimeout(next,ok?900:3600);
+  }
+  $$(".bin").forEach(b=>b.onclick=()=>pick(b.dataset.k));next();
+}
+
+/* ---------- ด่าน 2 ---------- */
+function lands(I){
+  // ให้ทุกรูปแบบปรากฏอย่างน้อย 1 ประเทศ
+  const one=Object.keys(GATES).map(g=>shuf(LANDS.filter(l=>l.g===g))[0]);
+  const list=shuf([...one,...shuf(LANDS.filter(l=>!one.includes(l))).slice(0,SET.landCount-one.length)]);
+  let n=0,got=0;const miss=[];
+  (function next(){
+    if(n>=list.length)return done(I,got,list.length,miss);
+    const L=list[n];
+    show(head(I,n+1,list.length)+`<div class="bpass"><div class="code">${L.c}</div><div class="info"><p>ปลายทาง</p><h2>${L.n}</h2><p>ประเทศนี้ต้องไปขึ้นเครื่องที่ประตูใด</p></div></div>
+    <div class="opts">${Object.entries(GATES).map(([k,g])=>`<button class="opt" data-k="${k}">${g.n}<small>${g.s}</small></button>`).join("")}</div>`);
+    $$(".opt").forEach(b=>b.onclick=()=>{
+      const ok=b.dataset.k===L.g;$$(".opt").forEach(o=>{o.disabled=true;if(o.dataset.k===L.g)o.classList.add("ok")});
+      if(ok)got++;else{b.classList.add("bad");miss.push([`${L.n}: ${GATES[L.g].n}`,L.w])}
+      snd(ok);n++;feedback(ok,`${L.n} ใช้${GATES[L.g].n} ${L.w}`,next,n<list.length?"ใบต่อไป":"ดูผลด่าน")});
+  })();
+}
+
+/* ---------- ด่าน 3 ---------- */
+function circuits(I){
+  let n=0,got=0,max=0;const miss=[];
+  (function next(){
+    if(n>=CIRCUITS.length)return done(I,got,max,miss);
+    const C=CIRCUITS[n],toks=shuf([...C.l.map(x=>x[2]),...C.extra]),put=C.l.map(()=>null);let sel=0;
+    show(head(I,n+1,CIRCUITS.length)+`<h2>${C.n}</h2><p>${C.s}</p><div class="links">${C.l.map((x,i)=>`<div class="link"><div class="node">${x[0]}</div><div class="arrow">${x[1]}</div><button class="slot" data-i="${i}"></button></div>`).join("")}</div>
+    <div class="bank">${toks.map((t,i)=>`<button class="tok" data-i="${i}">${t}</button>`).join("")}</div><button class="btn" id="chk">ตรวจวงจร</button>`);
+    const draw=()=>{$$(".slot").forEach((s,i)=>{s.textContent=put[i]===null?(i===sel?"เลือกป้ายมาใส่ช่องนี้":"ช่องว่าง"):toks[put[i]];s.classList.toggle("sel",i===sel)});
+      $$(".tok").forEach((t,i)=>t.disabled=put.includes(i));$("#chk").disabled=put.includes(null)};
+    $$(".slot").forEach((s,i)=>s.onclick=()=>{put[i]=null;sel=i;draw()});
+    $$(".tok").forEach((t,i)=>t.onclick=()=>{if(sel<0)return;put[sel]=i;sel=put.indexOf(null);draw()});
+    $("#chk").onclick=()=>{let r=0;
+      $$(".slot").forEach((s,i)=>{const ok=toks[put[i]]===C.l[i][2];s.disabled=true;s.classList.remove("sel");s.classList.add(ok?"ok":"bad");
+        if(ok)r++;else{s.textContent=`✗ ${toks[put[i]]} (คำตอบ: ${C.l[i][2]})`;miss.push([C.n,`${C.l[i][0]} ${C.l[i][1]} ${C.l[i][2]}`])}});
+      got+=r;max+=C.l.length;$(".bank").remove();$("#chk").remove();const all=r===C.l.length;snd(all);n++;
+      feedback(all,`ต่อถูก ${r} จาก ${C.l.length} จุด ${C.w}`,next,n<CIRCUITS.length?"วงจรต่อไป":"ดูผลด่าน")};
+    draw();
+  })();
+}
+
+/* ---------- ด่าน 4 ---------- */
+function cases(I){
+  const list=shuf(CASES).slice(0,SET.caseCount);let n=0,got=0;const miss=[];
+  (function next(){
+    if(n>=list.length)return done(I,got,list.length*4,miss);
+    const C=list[n],ch=shuf([C,...shuf(CASES.filter(x=>x!==C)).slice(0,5)]);let k=1;
+    show(head(I,n+1,list.length)+`<ol class="clues" aria-live="polite">${C.c.map(()=>`<li></li>`).join("")}</ol>
+    <div class="row" style="margin-bottom:18px"><button class="btn" id="more">เปิดเบาะแสเพิ่ม</button><span class="prog" id="worth"></span></div>
+    <div class="opts">${ch.map(x=>`<button class="opt">${x.n}</button>`).join("")}</div>`);
+    const draw=()=>{$$(".clues li").forEach((l,i)=>{l.className=i<k?"":"shut";l.textContent=i<k?C.c[i]:`เบาะแสที่ ${i+1} ยังปิดอยู่`});
+      $("#worth").textContent=`ตอบถูกตอนนี้ได้ ${5-k} คะแนน`;$("#more").disabled=k>=4};
+    const end=ok=>{$$(".opt").forEach((o,i)=>{o.disabled=true;if(ch[i]===C)o.classList.add("ok")});const pt=ok?5-k:0;got+=pt;const used=k;k=4;draw();
+      $("#more").parentNode.remove();if(!ok||used>2)miss.push([C.n,C.c.slice(0,3).join(" / ")]);n++;
+      feedback(ok,ok?`ประเทศนี้คือ${C.n} ได้ ${pt} คะแนน จากการใช้ ${used} เบาะแส`:`ประเทศนี้คือ${C.n}`,next,n<list.length?"คดีต่อไป":"ดูผลด่าน")};
+    $("#more").onclick=()=>{k++;draw()};
+    $$(".opt").forEach((o,i)=>o.onclick=()=>{if(ch[i]===C){snd(true);end(true)}else{snd(false);o.classList.add("bad");o.disabled=true;if(k>=4)end(false);else{k++;draw()}}});
+    draw();
+  })();
+}
+
+/* ---------- ด่าน 5 ---------- */
+function pickFinal(){ // หมวดละเท่า ๆ กัน
+  const per=SET.finalCount/CATS.length;
+  return CATS.flatMap((_,k)=>shuf(QUIZ.filter(q=>q.k===k)).slice(0,Math.ceil(per))).slice(0,SET.finalCount).sort((a,b)=>a.lv-b.lv)}
+function final(I){
+  const list=pickFinal();let n=0,got=0,hp=3,help=true;const miss=[];
+  (function next(){
+    if(hp<=0)return done(I,got,list.length,miss,"เสียความไว้วางใจ การประชุมจบก่อนกำหนด");
+    if(n>=list.length)return done(I,got,list.length,miss,"การประชุมสำเร็จ");
+    const Q=list[n],o=shuf(Q.a);
+    show(head(I,n+1,list.length,`<span class="trust" role="img" aria-label="ไว้วางใจ ${hp} จาก 3">ไว้วางใจ ${[0,1,2].map(i=>`<i class="${i<hp?"":"off"}"></i>`).join("")}</span>`)+
+    `<div class="ques"><p>${CATS[Q.k]}</p><h2>${Q.q}</h2></div><div class="opts">${o.map(x=>`<button class="opt">${x}</button>`).join("")}</div>
+    ${help?`<button class="btn alt" id="hp" style="margin-top:16px">เรียกที่ปรึกษา ตัด 2 ตัวเลือก</button>`:""}`);
+    if(help)$("#hp").onclick=()=>{help=false;$("#hp").remove();shuf($$(".opt").filter((b,i)=>o[i]!==Q.a[0])).slice(0,2).forEach(b=>{b.disabled=true;b.style.opacity=.3})};
+    $$(".opt").forEach((b,i)=>b.onclick=()=>{const ok=o[i]===Q.a[0];
+      $$(".opt").forEach((x,j)=>{x.disabled=true;if(o[j]===Q.a[0])x.classList.add("ok")});if($("#hp"))$("#hp").remove();
+      if(ok)got++;else{hp--;$$(".trust i")[hp].className="off";b.classList.add("bad");miss.push([Q.q,`คำตอบ: ${Q.a[0]} (${Q.w})`])}
+      snd(ok);n++;feedback(ok,Q.w,next,hp<=0||n>=list.length?"ดูผลการประชุม":"ข้อต่อไป")});
+  })();
+}
+
+/* ---------- ใบสรุปผล ---------- */
+function report(){
+  const t=total(),r=RANKS.find(x=>t>=x[0])[1];
+  show(`<div class="res"><h1>ใบสรุปผลภารกิจ</h1><p><b>${esc(P.name||"ยังไม่ได้ใส่ชื่อ")}</b> ${esc(P.room)}</p>
+  <div class="big">${t}<span style="font-size:.35em"> จาก 500</span></div><h2>${r}</h2>
+  <table><tr><th>ด่าน</th><th>คะแนนดีที่สุด</th></tr>${STAGES.map((s,i)=>`<tr><td>${i+1}. ${s.n}</td><td>${P.s[i]===null?"ยังไม่เล่น":P.s[i]}</td></tr>`).join("")}</table>
+  <p>วันที่ ${new Date().toLocaleDateString("th-TH",{dateStyle:"long"})}</p>
+  <div class="row noprint" style="margin-top:18px"><button class="btn" id="pr">พิมพ์หรือบันทึกเป็น PDF</button><button class="btn alt" id="bk">กลับหน้าแรก</button></div></div>`);
+  $("#pr").onclick=()=>print();$("#bk").onclick=home}
+
+/* ---------- โหมดทีม ---------- */
+let G=null;
+function teamSetup(){
+  let names=["ทีมอเมซอน","ทีมหิมาลัย","ทีมซาฮารา","ทีมแอนตาร์กติก"];
+  (function draw(){
+    show(`<div class="brief"><h1>ตั้งทีม</h1><ul><li>ผลัดกันเลือกช่องคำถาม ช่องคะแนนมากยากกว่า</li><li>ตอบผิดหรือหมดเวลา ทีมอื่นชิงตอบได้ครึ่งคะแนน</li><li>มี 2 ช่องลับที่ให้คะแนนสองเท่า</li></ul>
+    <div class="tset">${names.map((x,i)=>`<label>ทีมที่ ${i+1}<input maxlength="24" value="${esc(x)}"></label>`).join("")}</div>
+    <div class="row" style="margin-bottom:20px"><button class="btn alt" id="pl" ${names.length>5?"disabled":""}>เพิ่มทีม</button><button class="btn alt" id="mi" ${names.length<3?"disabled":""}>ลดทีม</button></div>
+    <div class="row"><button class="btn" id="go">เริ่มแข่ง</button><button class="btn alt" id="bk">กลับหน้าแรก</button></div></div>`);
+    const read=()=>names=$$(".tset input").map((x,i)=>x.value.trim()||`ทีมที่ ${i+1}`);
+    $("#pl").onclick=()=>{read();names.push(`ทีมที่ ${names.length+1}`);draw()};
+    $("#mi").onclick=()=>{read();names.pop();draw()};$("#bk").onclick=home;
+    $("#go").onclick=()=>{read();const cells=[];
+      for(let lv=1;lv<=4;lv++)CATS.forEach((_,k)=>{const q=shuf(QUIZ.map((q,i)=>[q,i]).filter(([q])=>q.k===k&&q.lv===lv))[0];if(q)cells.push({q:q[1],k,lv,done:false,x2:false})});
+      shuf(cells).slice(0,2).forEach(c=>c.x2=true);
+      G={t:names.map(n=>({n,s:0})),turn:0,cells};teamBoard()};
+  })();
+}
+const teamBar=()=>`<div class="teams">${G.t.map((t,i)=>`<div class="team ${i===G.turn?"on":""}">${esc(t.n)}<b>${t.s}</b></div>`).join("")}</div>`;
+function teamBoard(){
+  save("regime-t",G);
+  if(G.cells.every(c=>c.done))return teamEnd();
+  show(`<div class="shead"><h1>ถึงตา ${esc(G.t[G.turn].n)} เลือกคำถาม</h1><button class="btn alt" id="fin">จบเกม ดูผล</button></div>${teamBar()}
+  <div class="grid">${CATS.map(c=>`<div class="cat">${c}</div>`).join("")}${[1,2,3,4].map(lv=>CATS.map((c,k)=>{const i=G.cells.findIndex(x=>x.k===k&&x.lv===lv);return i<0?"<span></span>":`<button class="tile" data-i="${i}" ${G.cells[i].done?"disabled":""} aria-label="${c} ${lv*100} คะแนน">${lv*100}</button>`}).join("")).join("")}</div>`);
+  $$(".tile").forEach(b=>b.onclick=()=>teamAsk(G.cells[+b.dataset.i]));$("#fin").onclick=teamEnd}
+function teamAsk(c){
+  const Q=QUIZ[c.q],o=shuf(Q.a),val=c.lv*100*(c.x2?2:1);let who=G.turn,steal=false,on=true,raf=0;
+  show(`${teamBar()}<div class="bar ${opt.time?"":"hide"}"><i></i></div><div class="ques"><p>${CATS[Q.k]} ${val} คะแนน${c.x2?" ช่องลับ คะแนนสองเท่า":""}</p><h2>${Q.q}</h2></div>
+  <div class="opts">${o.map(x=>`<button class="opt">${x}</button>`).join("")}</div><div id="st"></div>`);
+  let last=null,left=SET.teamSeconds;
+  function tick(t){if(!on)return;if(opt.time){if(last!==null)left-=Math.min(t-last,250)/1000;$(".bar i").style.transform=`scaleX(${Math.max(0,left/SET.teamSeconds)})`;$(".bar").classList.toggle("low",left<10);if(left<=0){snd(false);return wrong()}}
+    last=t;raf=requestAnimationFrame(tick)}
+  raf=requestAnimationFrame(tick);stop=()=>{on=false;cancelAnimationFrame(raf)};
+  const lock=v=>$$(".opt").forEach(b=>b.disabled=v||b.classList.contains("bad"));
+  function finish(ok,msg){on=false;cancelAnimationFrame(raf);lock(true);$$(".opt").forEach((b,i)=>{if(o[i]===Q.a[0])b.classList.add("ok")});$("#st").innerHTML="";
+    c.done=true;G.turn=(G.turn+1)%G.t.length;save("regime-t",G);feedback(ok,`${msg} ${Q.w}`,teamBoard,"กลับไปที่กระดาน")}
+  function wrong(){on=false;cancelAnimationFrame(raf);
+    if(steal)return finish(false,`คำตอบคือ ${Q.a[0]}`);
+    lock(true);$("#st").innerHTML=`<div class="steal"><h2>ทีมใดจะชิงตอบ ได้ ${val/2} คะแนน</h2><div class="row" style="margin-top:10px">${G.t.map((t,i)=>i===G.turn?"":`<button class="btn" data-t="${i}">${esc(t.n)}</button>`).join("")}<button class="btn alt" id="rv">ไม่มีใครชิง เฉลยเลย</button></div></div>`;
+    $("#st").scrollIntoView({block:"nearest"});
+    $("#rv").onclick=()=>finish(false,`คำตอบคือ ${Q.a[0]}`);
+    $$("[data-t]").forEach(b=>b.onclick=()=>{steal=true;who=+b.dataset.t;$("#st").innerHTML=`<div class="steal"><h2>${esc(G.t[who].n)} เลือกคำตอบ</h2></div>`;lock(false);left=SET.teamSeconds/2;last=null;on=true;raf=requestAnimationFrame(tick)})}
+  $$(".opt").forEach((b,i)=>b.onclick=()=>{const ok=o[i]===Q.a[0];snd(ok);
+    if(ok){const p=steal?val/2:val;G.t[who].s+=p;$$(".team b")[who].textContent=G.t[who].s;finish(true,`${esc(G.t[who].n)} ได้ ${p} คะแนน`)}else{b.classList.add("bad");wrong()}});
+}
+function teamEnd(){
+  const r=[...G.t].sort((a,b)=>b.s-a.s),top=r.filter(t=>t.s===r[0].s);try{localStorage.removeItem("regime-t")}catch(e){}
+  show(`<div class="res"><h1>${top.length>1?"เสมอกัน":"ผู้ชนะ"}: ${top.map(t=>esc(t.n)).join(" และ ")}</h1><table><tr><th>ทีม</th><th>คะแนน</th></tr>${r.map(t=>`<tr><td>${esc(t.n)}</td><td>${t.s}</td></tr>`).join("")}</table>
+  <div class="row"><button class="btn" id="ag">แข่งรอบใหม่</button><button class="btn alt" id="bk">กลับหน้าแรก</button></div></div>`);
+  $("#ag").onclick=teamSetup;$("#bk").onclick=home}
+
+home();
+</script>
+</body>
+</html>
